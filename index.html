@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Tuto Projet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    /* Style commun à toutes les sections */
+    .tuto {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 800px;
+      margin: 20px auto;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-top: 20px;
+    }
+
+    pre {
+      background: #1e1e1e;
+      color: #dcdcdc;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+
+    code {
+      font-family: "Courier New", monospace;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="composer" class="tuto">
+  <h2>🎵 Composer – Guide rapide</h2>
+  <p>Composer est un <strong>gestionnaire de dépendances PHP</strong>.  
+  Il sert à installer, mettre à jour et gérer les librairies (packages) utilisées dans un projet.</p>
+
+  <h2>1. ⚙️ Installation de Composer (Linux)</h2>
+  <pre><code>curl -sS https://getcomposer.org/installer | php
+sudo mv composer.phar /usr/local/bin/composer
+composer -V</code></pre>
+
+  <h2>2. 📦 Initialiser un projet</h2>
+  <pre><code>composer init</code></pre>
+
+  <h2>3. ➕ Ajouter une librairie</h2>
+  <p>Exemple : installer <strong>PHPMailer</strong></p>
+  <pre><code>composer require phpmailer/phpmailer</code></pre>
+  <p>Dans ton code PHP :</p>
+  <pre><code>require 'vendor/autoload.php';
+
+use PHPMailer\PHPMailer\PHPMailer;
+
+$mail = new PHPMailer();</code></pre>
+
+  <h2>4. 🔄 Mettre à jour les librairies</h2>
+  <p>Tout mettre à jour :</p>
+  <pre><code>composer update</code></pre>
+  <p>Mettre à jour une seule librairie :</p>
+  <pre><code>composer update phpmailer/phpmailer</code></pre>
+
+  <h2>5. 💻 Installer sur une nouvelle machine</h2>
+  <p>Après avoir cloné ton projet :</p>
+  <pre><code>composer install</code></pre>
+
+  <h2>6. 🚀 Résumé des commandes utiles</h2>
+  <ul>
+    <li><code>composer init</code> → Créer un nouveau projet Composer</li>
+    <li><code>composer require vendor/package</code> → Ajouter une librairie</li>
+    <li><code>composer install</code> → Installer les dépendances</li>
+    <li><code>composer update</code> → Mettre à jour les dépendances</li>
+    <li><code>composer remove vendor/package</code> → Supprimer une librairie</li>
+  </ul>
+</div>
+
+<div id="router" class="tuto">
+  <h2>🛣️ Router du projet – Explication</h2>
+  <p>Ton projet utilise un <strong>router maison</strong> basé sur la variable <code>$_GET["pageController"]</code> et <code>$_GET["action"]</code>.  
+  L’idée est simple : selon l’URL, le script appelle le bon <strong>contrôleur</strong> et la bonne <strong>méthode</strong>.</p>
+
+  <h2>1. 🔌 Chargement des dépendances</h2>
+  <ul>
+    <li><code>vendor/autoload.php</code> → pour les librairies installées avec Composer</li>
+    <li><code>Models/...</code> → classes liées à la base de données</li>
+    <li><code>Controllers/...</code> → logique métier (UserController, GarageController…)</li>
+    <li><code>Services/...</code> → services (MailService, SendLeaseService)</li>
+    <li><code>vue/header.php</code> et <code>vue/footer.php</code> → entête et pied de page</li>
+  </ul>
+
+  <h2>2. 👥 Gestion des rôles</h2>
+  <p>Selon <code>$_SESSION["role"]</code> :</p>
+  <ul>
+    <li><strong>admin</strong> → menu administrateur</li>
+    <li><strong>owner</strong> → menu propriétaire</li>
+  </ul>
+
+  <h2>3. 🚦 Mécanisme</h2>
+  <pre><code>index.php?pageController=garage&action=display&id=5</code></pre>
+  <p>→ Appelle <code>GarageController</code> et sa méthode <code>displayGarage()</code></p>
+
+  <h2>4. 📂 Cas gérés</h2>
+  <ul>
+    <li><strong>user</strong> → login, logout, profil</li>
+    <li><strong>owner</strong> → gestion des propriétaires</li>
+    <li><strong>garage</strong> → gestion des garages</li>
+    <li><strong>tenant</strong> → gestion des locataires</li>
+    <li><strong>lease</strong> → gestion des baux</li>
+    <li><strong>additionalIban</strong> → gestion des IBAN</li>
+    <li><strong>payment</strong> → gestion des paiements</li>
+    <li><strong>paymenthistory</strong> → historique</li>
+    <li><strong>emailtemplate</strong> → modèles d’emails</li>
+  </ul>
+
+  <h2>5. ❌ Page non trouvée</h2>
+  <pre><code>$page->displayPageNotFound();</code></pre>
+
+  <h2>6. 🏁 Cas par défaut</h2>
+  <ul>
+    <li>Pas de session → formulaire de connexion</li>
+    <li>Rôle owner → affichage des garages</li>
+    <li>Sinon → connexion</li>
+  </ul>
+
+  <h2>👉 Exemples d’URL</h2>
+  <ul>
+    <li><code>index.php?pageController=user&action=signIn</code></li>
+    <li><code>index.php?pageController=garage&action=create</code></li>
+    <li><code>index.php?pageController=tenant&action=update&id=12</code></li>
+    <li><code>index.php?pageController=lease&action=generate&id=7</code></li>
+  </ul>
+</div>
+
+</body>
+</html>
